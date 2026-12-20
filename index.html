@@ -127,6 +127,7 @@ figcaption{font-size:13px;color:var(--mute);padding:4px 4px 0}
   </figure>
   <div id="sect">
     <h3>Sektorer som gynnas och missgynnas</h3>
+    <p class="note" id="relnote" hidden style="color:var(--ink);background:var(--panel);padding:8px 10px;border-radius:6px">Lättnad: när priserna faller tjänar de som köper råvarorna, och de som säljer dem förlorar.</p>
     <p class="note">En tolkning av modellen: vilka branscher som brukar tjäna eller förlora på att de här råvarorna rör sig. Det är inget köp- eller säljråd, och modellen vet inte hur mycket som redan syns i aktiekurserna.</p>
     <div class="sg"><div><h4 class="win">Gynnas</h4><ul id="swin"></ul></div><div><h4 class="lose">Missgynnas</h4><ul id="slose"></ul></div></div>
   </div>
@@ -472,10 +473,13 @@ function sectors(items){
     for(const [k,w] of m){const o=s[k]??={k,v:0,via:[]};o.v+=v*w;o.via.push([t.id,v*w])}}
   return Object.values(s).filter(o=>Math.abs(o.v)>=.05);
 }
+let SV={};
 function renderSectors(items){
+  SV={};items.forEach(t=>SV[t.id]=t.v);
+  const rn=document.getElementById("relnote");if(rn)rn.hidden=!(focus&&events.find(e=>e.id===focus)?.direction<0);
   const all=sectors(items),mx=Math.max(.01,...all.map(o=>Math.abs(o.v)));
-  const row=(o,c)=>{const via=o.via.filter(x=>Math.sign(x[1])===Math.sign(o.v)).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3).map(x=>{const l=NODE[x[0]].l;return /^[A-ZÅÄÖ][a-zåäö]/.test(l)?l[0].toLowerCase()+l.slice(1):l});
-    const r=Math.abs(o.v)/mx;return `<li><b>${esc(SECT[o.k])}</b><span style="float:right;font-size:13px;color:var(--mute)">${r>=.66?"Starkt":r>=.33?"Måttligt":"Svagt"}</span><div class="bar"><i style="width:${Math.round(r*100)}%;background:${c}"></i></div><small>Via ${esc(via.join(", "))}</small></li>`};
+  const row=(o,c)=>{const via=o.via.filter(x=>Math.sign(x[1])===Math.sign(o.v)).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3).map(x=>{const l=NODE[x[0]].l,n=/^[A-ZÅÄÖ][a-zåäö]/.test(l)?l[0].toLowerCase()+l.slice(1):l;return (SV[x[0]]>0?"dyrare ":"billigare ")+n});
+    const r=Math.abs(o.v)/mx;return `<li><b>${esc(SECT[o.k])}</b><span style="float:right;font-size:13px;color:var(--mute)">${r>=.66?"Starkt":r>=.33?"Måttligt":"Svagt"}</span><div class="bar"><i style="width:${Math.round(r*100)}%;background:${c}"></i></div><small>Genom ${esc(via.join(", "))}</small></li>`};
   const w=all.filter(o=>o.v>0).sort((a,b)=>b.v-a.v).slice(0,8),l=all.filter(o=>o.v<0).sort((a,b)=>a.v-b.v).slice(0,8);
   $("#swin").innerHTML=w.map(o=>row(o,"var(--slate)")).join("")||'<li><small>Inget tydligt</small></li>';
   $("#slose").innerHTML=l.map(o=>row(o,"var(--red)")).join("")||'<li><small>Inget tydligt</small></li>';
@@ -547,7 +551,7 @@ function renderEvents(){
     return `<li class="ev${e.direction<0?" relief":""}${e.status==="avslutad"?" ended":""}${focus===e.id?" on":""}" data-id="${esc(e.id)}" tabindex="0" aria-label="${esc(e.title)}">
       <div class="meta"><span>${esc(e.date)}</span><span>${esc(e.type)}</span><span class="pill">${e.origin}</span>${e.status==="avslutad"?'<span class="pill">avslutad</span>':""}</div>
       <h3>${esc(e.title)}</h3><p>${esc(e.summary)}</p>
-      <div class="meta" style="margin-top:6px"><span>${e.direction<0?'<span class="down">Lättnad</span>':'<span class="up">Störning</span>'} · allvar ${SEVN[e.severity].toLowerCase()}</span><span>Slår mot: ${esc(trig||"inget valt")}</span>${src}</div>
+      <div class="meta" style="margin-top:6px"><span>${e.direction<0?'<span class="down">Lättnad (priser ned)</span>':'<span class="up">Störning (priser upp)</span>'} · allvar ${SEVN[e.severity].toLowerCase()}</span><span>Slår mot: ${esc(trig||"inget valt")}</span>${src}</div>
       ${e.local?'<div class="acts"><button data-a="del">Ta bort</button><button data-a="copy">Kopiera som JSON</button></div>':""}</li>`}).join("");
 }
 
@@ -559,7 +563,7 @@ function renderImpact(){
   if(!evs.length){$("#find").textContent="Väntad påverkan";$("#findsub").textContent="Inga aktiva händelser att räkna på.";$("#implist").innerHTML="";$("#more").innerHTML="";drawGraph([]);renderSectors([]);return}
   const top=res.slice(0,3).map(t=>{const l=NODE[t.id].l;return /^[A-ZÅÄÖ][a-zåäö]/.test(l)?l[0].toLowerCase()+l.slice(1):l});
   $("#find").textContent=top.length?`Störst väntad påverkan: ${top.slice(0,-1).join(", ")}${top.length>1?" och ":""}${top.at(-1)}`:"Ingen tydlig påverkan";
-  $("#findsub").textContent=focus?`Visar händelsen ”${evs[0].title}”.`:`Visar alla ${evs.length} aktiva händelser tillsammans. Klicka på en händelse för att se den ensam.`;
+  $("#findsub").textContent=focus?(evs[0].direction<0?`Visar ”${evs[0].title}”. Det här är en lättnad: priserna väntas sjunka, så pilarna pekar nedåt och sektorerna byter plats jämfört med en störning.`:`Visar händelsen ”${evs[0].title}”.`):`Visar alla ${evs.length} aktiva händelser tillsammans. Klicka på en händelse för att se den ensam.`;
   drawGraph(items);renderSectors(items);
   const A=AREAS.find(a=>a[0]===area)[2];
   const shown=res.filter(t=>!A||A.includes(NODE[t.id].c));
