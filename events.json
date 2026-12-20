@@ -1,0 +1,185 @@
+{
+ "lastRun": "2026-12-20T21:15",
+ "note": "Flyttad från Claude-versionen",
+ "events": [
+  {
+   "id": "2026-12-16-conab-majs",
+   "date": "2026-12-16",
+   "direction": 1,
+   "origin": "manuell",
+   "severity": 1,
+   "source": "https://think.ing.com/articles/the-commodities-feed-lme-aluminium-inventories-rise-as-tightness-eases/",
+   "sourceName": "think.ing.com",
+   "status": "aktiv",
+   "summary": "CONAB sänkte prognosen för 2026/27 till 147,6 miljoner ton på grund av sämre väder och mindre skördeareal.",
+   "title": "Brasilien sänker prognosen för majsskörden",
+   "triggers": [
+    "corn"
+   ],
+   "type": "Väder eller klimat"
+  },
+  {
+   "id": "2026-12-14-brasilien-kaffe-regn",
+   "date": "2026-12-14",
+   "direction": 1,
+   "origin": "manuell",
+   "severity": 1,
+   "source": "https://theedgemalaysia.com/node/828544",
+   "sourceName": "theedgemalaysia.com",
+   "status": "aktiv",
+   "summary": "Odlare i Minas Gerais rapporterar skador av för mycket regn, och den ojämna blomningen håller risken för nästa skörd uppe.",
+   "title": "Kraftigt regn ger ojämn blomning i Brasiliens kaffeområden",
+   "triggers": [
+    "brazil_rain"
+   ],
+   "type": "Väder eller klimat"
+  },
+  {
+   "id": "2026-12-11-vapenvila",
+   "date": "2026-12-11",
+   "direction": -1,
+   "origin": "manuell",
+   "severity": 1,
+   "source": "https://www.rttnews.com/list/commodities.aspx?Id=1547450&SM=1",
+   "sourceName": "rttnews.com",
+   "status": "aktiv",
+   "summary": "Oljepriset föll kraftigt på förhoppningar om en lösning på kriget. En lättnad, men sundet är fortfarande inte öppet för normal trafik.",
+   "title": "Förhoppningar om vapenvila mellan USA och Iran",
+   "triggers": [
+    "hormuz"
+   ],
+   "type": "Diplomati eller avspänning"
+  },
+  {
+   "id": "2026-12-09-kakao-elfenbenskusten",
+   "date": "2026-12-09",
+   "direction": 1,
+   "origin": "manuell",
+   "severity": 2,
+   "source": "https://www.timeslive.co.za/news/africa/2026-12-09-ivory-coast-cocoa-arrivals-slump-on-el-nino-drought-raising-risk-of-contract-defaults/",
+   "sourceName": "timeslive.co.za",
+   "status": "aktiv",
+   "summary": "Leveranserna till hamnarna ligger långt under förra året efter El Niño-torkan, och exportörer varnar för att kontrakt kan brytas tidigt 2027.",
+   "title": "Torka slår mot kakaoskörden i Elfenbenskusten",
+   "triggers": [
+    "westafrica"
+   ],
+   "type": "Väder eller klimat"
+  },
+  {
+   "id": "2026-12-07-umm-salal",
+   "date": "2026-12-07",
+   "direction": 1,
+   "origin": "manuell",
+   "severity": 2,
+   "source": "https://www.gasworld.com/story/qatar-pushes-north-field-east-lng-start-up-to-mid-2027/2265789.article/",
+   "sourceName": "gasworld.com",
+   "status": "aktiv",
+   "summary": "Qatar anklagar Iran för attacken mot fartyget nära Omans kust. Händelsen försvårar återhämtningen av LNG- och heliumexporten.",
+   "title": "LNG-fartyget Umm Salal träffas i Hormuzsundet",
+   "triggers": [
+    "lng_carriers",
+    "war_risk"
+   ],
+   "type": "Krig eller konflikt"
+  },
+  {
+   "id": "2026-12-03-el-nino",
+   "date": "2026-12-03",
+   "direction": 1,
+   "origin": "manuell",
+   "severity": 3,
+   "source": "https://wmo.int/ar/node/39322",
+   "sourceName": "wmo.int",
+   "status": "aktiv",
+   "summary": "WMO bedömer att El Niño når sin topp i december–januari och nästan säkert fortsätter till mars 2027. Det ökar risken för torka i Sydostasien, Australien, Indien och Västafrika.",
+   "title": "Rekordstark El Niño väntas hålla i sig in i 2027",
+   "triggers": [
+    "elnino"
+   ],
+   "type": "Väder eller klimat"
+  },
+  {
+   "id": "2026-09-14-roda-havet",
+   "date": "2026-09-14",
+   "direction": 1,
+   "origin": "manuell",
+   "severity": 2,
+   "source": "https://www.seatrade-maritime.com/tankers/hormuz-security-fears-feed-sky-high-large-tanker-rates",
+   "sourceName": "seatrade-maritime.com",
+   "status": "aktiv",
+   "summary": "Attackerna slår mot Saudiarabiens alternativa exportväg via Yanbu, samtidigt som fartyg angrips nästan dagligen i Hormuz.",
+   "title": "Houthirebeller pressar saudisk export via Röda havet",
+   "triggers": [
+    "redsea"
+   ],
+   "type": "Krig eller konflikt"
+  },
+  {
+   "id": "2026-09-09-kina-mineral",
+   "date": "2026-09-09",
+   "direction": 1,
+   "origin": "manuell",
+   "severity": 2,
+   "source": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/090926-factbox-chinas-export-controls-weigh-on-global-critical-minerals-supply",
+   "sourceName": "spglobal.com",
+   "status": "aktiv",
+   "summary": "Kontrollerna omfattar bland annat flera sällsynta jordartsmetaller som terbium och dysprosium, samt gallium, germanium och grafit.",
+   "title": "Kina skärper exportkontrollerna på kritiska mineral",
+   "triggers": [
+    "rare_earths",
+    "gallium_ge",
+    "graphite"
+   ],
+   "type": "Exportstopp eller kvot"
+  },
+  {
+   "id": "2026-04-turkiet-svavel",
+   "date": "2026-04",
+   "direction": 1,
+   "origin": "manuell",
+   "severity": 1,
+   "source": "https://globaltradealert.org/blog/export-controls-on-critical-minerals-from-the-mine-to-foreign-factories",
+   "sourceName": "globaltradealert.org",
+   "status": "aktiv",
+   "summary": "Exportförbudet stramar åt en svavelmarknad som redan saknar leveranser från Gulfen.",
+   "title": "Turkiet förbjuder export av svavel",
+   "triggers": [
+    "sulphur"
+   ],
+   "type": "Exportstopp eller kvot"
+  },
+  {
+   "id": "2026-03-04-qatar-force-majeure",
+   "date": "2026-03-04",
+   "direction": 1,
+   "origin": "manuell",
+   "severity": 3,
+   "source": "https://www.thenationalnews.com/business/energy/2026/03/04/qatarenergy-declares-force-majeure-after-iran-attacks-halt-supply",
+   "sourceName": "thenationalnews.com",
+   "status": "aktiv",
+   "summary": "QatarEnergy stoppade produktionen efter iranska attacker och utlyste force majeure på LNG-leveranser. Anläggningen körs med reducerad kapacitet; även helium, aluminium och petrokemi påverkas.",
+   "title": "Qatar stänger Ras Laffan och utlyser force majeure på LNG",
+   "triggers": [
+    "qatar"
+   ],
+   "type": "Olycka eller haveri"
+  },
+  {
+   "id": "2026-02-28-hormuz-stangs",
+   "date": "2026-02-28",
+   "direction": 1,
+   "origin": "manuell",
+   "severity": 3,
+   "source": "https://www.cgiar.org/news-events/news/how-are-fertilizer-markets-coping-continued-closure-strait-hormuz",
+   "sourceName": "cgiar.org",
+   "status": "aktiv",
+   "summary": "Sjöfarten genom sundet har i stort sett upphört. Omkring en tredjedel av världens sjöburna gödselhandel och en stor del av oljan och LNG:n är blockerad. Ureapriserna steg kraftigt och VLCC-raterna har slagit rekord flera gånger.",
+   "title": "Hormuzsundet stängs efter krigsutbrottet med Iran",
+   "triggers": [
+    "hormuz"
+   ],
+   "type": "Stängning eller blockad"
+  }
+ ]
+}

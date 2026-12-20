@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Händelser → råvaror</title>
+<meta name="description" content="Följ världshändelser och se vilka råvaror, grödor, metaller, fraktrater och sektorer som väntas påverkas.">
+<meta name="claude:search" content="Ett verktyg som följer världshändelser och förutsäger vilka råvaror, gödselmedel, metaller och fraktrater som påverkas. Händelser kopplas till flaskhalsar och länder, och en regelbaserad beroendekarta sprider effekten led för led, till exempel från ett stängt sund till LNG, ammoniak och urea. Det ser ut som en tidningssida med en händelselogg, ett flödesdiagram och rangordnade påverkansstaplar. Kallas även råvaruradar, geopolitisk riskkarta eller supply chain-monitor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#555c63,#9aa7ae);--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7cbcd9);--panel:light-dark(#e3ecf0,#18252c);--line:light-dark(#c5d2d9,#2d3f48);--card:light-dark(#fff,#132027);
+--c-plats:light-dark(#5b6670,#a3adb5);--c-vader:light-dark(#0f7d6b,#4fd1b5);--c-energi:light-dark(#d9480f,#ff8a4c);--c-godsel:light-dark(#7c4dbd,#b996ee);--c-livsmedel:light-dark(#4d8b31,#8fcc6e);--c-metall:light-dark(#2e6f8e,#7cbcd9);--c-frakt:light-dark(#9a7300,#e2b93b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+a{color:var(--slate)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--card)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line);padding:0 0 22px}
+.tab{display:inline-block;background:var(--red);width:56px;height:12px;margin-bottom:22px}
+header h1{font-size:clamp(34px,6vw,52px);margin-bottom:10px}
+header .lede{max-width:68ch;color:var(--mute);margin:0 0 14px;font-size:17px}
+.status{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.status b{color:var(--ink);font-weight:600}
+</style>
+<header>
+  <div class="wrap">
+    <span class="tab" aria-hidden="true"></span>
+    <h1>Händelser → råvaror</h1>
+    <p class="lede">En regelbaserad beroendekarta som sprider varje världshändelse led för led: från ett sund, ett land eller ett exportstopp eller en torka till de råvaror, grödor, metaller och fraktrater som väntas röra sig.</p>
+    <div class="status"><span id="stats">Laddar händelser…</span><span id="scan"></span><span id="dbmsg"></span></div>
+  </div>
+</header>
+
+<style>
+main.grid{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:28px;padding-top:26px;padding-bottom:40px}
+@media(max-width:900px){main.grid{grid-template-columns:minmax(0,1fr)}}
+.colhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.colhead h2{font-size:24px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:38px;padding:0 12px;font-size:14px;background:transparent}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#evlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media(min-width:901px){#evlist{max-height:880px;overflow:auto;padding-right:4px}}
+.ev{border:1px solid var(--line);border-left:5px solid var(--red);border-radius:6px;padding:12px 14px;background:var(--card);cursor:pointer}
+.ev.relief{border-left-color:var(--c-livsmedel)}
+.ev.ended{opacity:.6;border-left-color:var(--line)}
+.ev.on{background:var(--panel);outline:2px solid var(--ink)}
+.ev .meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 10px}
+.ev h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;line-height:1.3;margin:4px 0}
+.ev p{margin:0;font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ev.on p{-webkit-line-clamp:unset}
+.ev .acts{display:none;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ev.on .acts{display:flex}
+.ev .acts button{min-height:36px;font-size:14px;padding:0 12px}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:0 8px}
+.addbtn{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
+.empty{color:var(--mute);font-size:15px;padding:14px;border:1px dashed var(--line);border-radius:6px}
+</style>
+<main class="wrap grid">
+<section aria-labelledby="evh">
+  <div class="colhead">
+    <h2 id="evh">Händelser</h2>
+    <div class="seg" role="group" aria-label="Visa händelser">
+      <button id="fa" aria-pressed="true">Aktiva</button><button id="fl" aria-pressed="false">Alla</button>
+    </div>
+  </div>
+  <p style="margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap">
+    <button class="addbtn" id="addbtn">Lägg till händelse</button>
+    <button id="allbtn">Visa alla aktiva samtidigt</button>
+  </p>
+  <ul id="evlist"><li class="empty">Laddar…</li></ul>
+</section>
+
+<style>
+.impact h2#find{font-size:clamp(24px,3.4vw,34px);margin-bottom:6px}
+.impact .sub{color:var(--mute);font-size:15px;margin:0 0 16px}
+figure{margin:0 0 20px;background:var(--panel);border-radius:8px;padding:14px 12px 8px}
+figure svg{display:block;width:100%}
+figcaption{font-size:13px;color:var(--mute);padding:4px 4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips button{min-height:38px;font-size:14px;border-radius:20px;padding:0 14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#implist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 28px}
+.imp{padding:12px 0;border-top:1px solid var(--line)}
+.ih{display:flex;align-items:baseline;gap:8px}
+.ih b{font-weight:600}
+.ih .lv{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:2px;flex:none;align-self:center}
+.bar{height:8px;background:var(--panel);border-radius:4px;margin:7px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px}
+.chain{font-size:13.5px;margin:0;color:var(--ink)}
+.why{font-size:13.5px;margin:2px 0 0;color:var(--mute)}
+.up{color:var(--red);font-weight:600}
+#sect{border-top:3px solid var(--ink);padding-top:14px;margin-bottom:8px}
+#sect h3{font-size:22px;margin-bottom:4px}
+#sect .note{font-size:14px;color:var(--mute);margin:0 0 12px;max-width:72ch}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 28px}
+.sg h4{margin:0 0 4px;font-size:15px}.win{color:var(--slate)}.lose{color:var(--red)}
+.sg ul{list-style:none;margin:0;padding:0}
+.sg li{padding:8px 0;border-top:1px solid var(--line)}
+.sg li b{font-weight:600;font-size:15px}
+.sg .bar{height:6px;margin:5px 0 3px}
+.sg small{font-size:13px;color:var(--mute);display:block}.down{color:var(--c-livsmedel);font-weight:600}
+</style>
+<section class="impact" aria-labelledby="find">
+  <h2 id="find">Väntad påverkan</h2>
+  <p class="sub" id="findsub">Välj en händelse för att se hur den sprider sig.</p>
+  <figure id="fig">
+    <svg id="g" role="img" aria-label="Flödesdiagram över hur händelsen sprider sig till råvaror"></svg>
+    <figcaption>Varje kolumn är ett led längre bort från händelsen. Tjockare linje betyder starkare påverkan. Siffran är påverkan på en skala 0–100.</figcaption>
+  </figure>
+  <div id="sect">
+    <h3>Sektorer som gynnas och missgynnas</h3>
+    <p class="note">En tolkning av modellen: vilka branscher som brukar tjäna eller förlora på att de här råvarorna rör sig. Det är inget köp- eller säljråd, och modellen vet inte hur mycket som redan syns i aktiekurserna.</p>
+    <div class="sg"><div><h4 class="win">Gynnas</h4><ul id="swin"></ul></div><div><h4 class="lose">Missgynnas</h4><ul id="slose"></ul></div></div>
+  </div>
+  <h3 style="font-size:22px;margin:26px 0 12px">Råvaror och frakt</h3>
+  <div class="chips" role="group" aria-label="Filtrera område" id="areas"></div>
+  <ul id="implist"></ul>
+  <p id="more" style="margin:14px 0 0"></p>
+</section>
+</main>
+
+<style>
+#formwrap{background:var(--panel);padding:28px 0 32px;border-block:1px solid var(--line)}
+#formwrap h2{font-size:28px;margin-bottom:6px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:16px 0}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+.full{grid-column:1/-1}
+#f_trig{display:flex;flex-wrap:wrap;gap:6px;max-height:260px;overflow:auto;padding:4px 0}
+#f_trig button{min-height:36px;font-size:14px;border-radius:20px;padding:0 12px;display:inline-flex;align-items:center;gap:6px}
+#f_trig button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#f_prev{font-size:14px;color:var(--mute);margin:8px 0 0}
+.formacts{display:flex;gap:10px;flex-wrap:wrap}
+.save{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+</style>
+<section id="formwrap" hidden aria-labelledby="fh">
+  <div class="wrap">
+    <h2 id="fh">Ny händelse</h2>
+    <p style="margin:0;color:var(--mute)">Välj vad händelsen slår mot: en flaskhals, ett land, ett väderfenomen eller en råvara. Kartan räknar ut resten. Händelsen sparas i din webbläsare och märks "lokal". För att visa den för alla läggs den in i events.json i repot.</p>
+    <form id="evform" autocomplete="off">
+      <div class="fg">
+        <div class="full"><label for="f_title">Rubrik</label><input id="f_title" required maxlength="160" placeholder="T.ex. Indonesien stoppar export av nickelmalm"></div>
+        <div><label for="f_date">Datum</label><input id="f_date" type="date" required></div>
+        <div><label for="f_type">Typ</label><select id="f_type"></select></div>
+        <div><label for="f_dir">Riktning</label><select id="f_dir"><option value="1">Störning (priser upp)</option><option value="-1">Lättnad (priser ned)</option></select></div>
+        <div><label for="f_sev">Allvar</label><select id="f_sev"><option value="1">Låg</option><option value="2" selected>Medel</option><option value="3">Hög</option></select></div>
+        <div class="full"><label for="f_sum">Kort beskrivning</label><textarea id="f_sum" rows="2" maxlength="600"></textarea></div>
+        <div class="full"><label for="f_src">Källa (länk)</label><input id="f_src" type="url" placeholder="https://"></div>
+        <div class="full"><label for="f_q">Vad slår händelsen mot? <span id="f_cnt" style="color:var(--mute);font-weight:400"></span></label><input id="f_q" placeholder="Sök: sund, land, väder eller råvara"><div id="f_trig"></div><p id="f_prev"></p></div>
+      </div>
+      <div class="formacts"><button class="save" type="submit">Spara händelse</button><button type="button" id="f_cancel">Avbryt</button><span id="f_msg" style="align-self:center;color:var(--mute)"></span></div>
+    </form>
+  </div>
+</section>
+
+<style>
+#map{padding:34px 0 40px}
+#map h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:6px}
+#map .sub{color:var(--mute);max-width:72ch;margin:0 0 16px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input{max-width:340px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;padding:8px;border-bottom:2px solid var(--ink)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td input{width:76px;min-height:36px;padding:4px 6px}
+tr.chg td input{border-color:var(--red);border-width:2px}
+td .rs{min-height:32px;padding:0 8px;font-size:13px;margin-left:6px}
+.wcell{white-space:nowrap}
+</style>
+<section id="map" aria-labelledby="mh">
+  <div class="wrap">
+    <h2 id="mh">Beroendekartan</h2>
+    <p class="sub">Varje rad är en regel: hur mycket en störning i första ledet slår igenom i nästa (0 = inte alls, 1 = fullt). Påverkan multipliceras längs kedjan. Startvärdena är uppskattningar. En ändrad vikt sparas i din webbläsare och används direkt. För att ändra den för alla läggs den in i weights.json i repot.</p>
+    <div class="tools"><input id="wq" type="search" placeholder="Filtrera, t.ex. urea eller Kina" aria-label="Filtrera regler"><button id="wcopy" type="button">Kopiera vikter som JSON</button><span id="wcount" style="align-self:center;color:var(--mute);font-size:14px"></span></div>
+    <textarea id="copybox" hidden rows="4" aria-label="Text att kopiera" style="margin-bottom:12px"></textarea>
+    <div class="scroll"><table class="stack" id="wt"><thead><tr><th>Från</th><th>Till</th><th>Vikt</th><th>Fördröjning</th><th>Varför</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--panel);padding:30px 0 40px;border-top:1px solid var(--line)}
+footer h2{font-size:24px;margin-bottom:10px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+footer p{margin:0 0 8px;font-size:15px;max-width:62ch}
+</style>
+<footer>
+  <div class="wrap cols">
+    <div><h2>Så räknas det</h2>
+      <p>En händelse får en startstyrka efter allvar (låg 25, medel 65, hög 100) och slår mot de noder du valt. Därifrån sprids den längs reglerna, och styrkan multipliceras med varje regels vikt. Den starkaste vägen till varje råvara visas; flera aktiva händelser läggs ihop.</p>
+      <p>Lättnader, som en vapenvila eller ett återöppnat sund, räknas med minustecken och drar ned summan.</p></div>
+    <div><h2>Nyhetsbevakning</h2>
+      <p>En schemalagd uppgift läser nyheterna varje morgon, lägger in nya händelser i events.json i GitHub-repot och markerar avslutade som avslutade. Sidan uppdateras automatiskt när filen ändras. Automatiskt inlagda händelser är märkta "auto".</p>
+      <p>Sektortolkningen bygger på enkla kopplingar mellan råvaror och branscher. Den säger vilket håll trycket går åt, inte vad ett enskilt bolag är värt. Kartan är en förenklad modell, inte en prisprognos eller investeringsråd.</p></div>
+  </div>
+</footer>
+
+<script>
+{
+const N=[
+["hormuz","Hormuzsundet","plats"],["redsea","Röda havet / Bab el-Mandeb","plats"],["suez","Suezkanalen","plats"],["panama","Panamakanalen","plats"],["malacca","Malackasundet","plats"],["bosporus","Bosporen / Svarta havet","plats"],["taiwan","Taiwansundet","plats"],
+["russia","Ryssland","plats"],["ukraine","Ukraina","plats"],["qatar","Qatar (Ras Laffan)","plats"],["saudi","Saudiarabien","plats"],["iran","Iran","plats"],["opec","OPEC+","plats"],["china","Kina","plats"],["drc","Kongo-Kinshasa","plats"],["chile_peru","Chile och Peru","plats"],["indonesia","Indonesien","plats"],["australia","Australien","plats"],["guinea","Guinea","plats"],["zimbabwe","Zimbabwe","plats"],["brazil","Brasilien","plats"],["argentina","Argentina","plats"],["usa_gulf","USA, Mexikanska golfen","plats"],["canada","Kanada","plats"],["belarus","Belarus","plats"],["morocco","Marocko","plats"],["india","Indien","plats"],
+["elnino","El Niño","vader"],["lanina","La Niña","vader"],["brazil_drought","Torka i Brasilien","vader"],["brazil_frost","Frost i Brasiliens kaffebälte","vader"],["brazil_rain","Skyfall i Brasilien","vader"],["westafrica","Torka i Västafrika","vader"],["vietnam","Torka i Vietnam","vader"],["us_midwest","Torka och värme i USA:s Mellanvästern","vader"],["mississippi","Lågvatten i Mississippi","vader"],["rhine","Lågvatten i Rhen","vader"],["india_monsoon","Svag monsun i Indien","vader"],["eu_heat","Värmebölja och torka i Europa","vader"],["blacksea_drought","Torka i Ryssland och Ukraina","vader"],["australia_drought","Torka i Australien","vader"],["china_hydro","Torka i Kina (vattenkraft)","vader"],["hurricane","Orkan i Mexikanska golfen","vader"],
+["crude","Råolja","energi"],["power_eu","Elpris Europa","energi"],["refined","Diesel och jetbränsle","energi"],["lng","LNG","energi"],["gas_eu","Gaspris Europa (TTF)","energi"],["coal","Kol","energi"],["uranium","Uran","energi"],["bunker","Fartygsbränsle","energi"],
+["ammonia","Ammoniak","godsel"],["urea","Urea (kvävegödsel)","godsel"],["phosphate","Fosfatgödsel (DAP/MAP)","godsel"],["potash","Kali","godsel"],["sulphur","Svavel","godsel"],
+["wheat","Vete","livsmedel"],["corn","Majs","livsmedel"],["soy","Sojabönor","livsmedel"],["rice","Ris","livsmedel"],["palmoil","Palmolja","livsmedel"],["sunflower","Solrosolja","livsmedel"],["sugar","Socker","livsmedel"],["coffee","Kaffe","livsmedel"],["cocoa","Kakao","livsmedel"],["oj","Apelsinjuice","livsmedel"],["cotton","Bomull","livsmedel"],["food_price","Livsmedelspriser globalt","livsmedel"],
+["aluminium","Aluminium","metall"],["copper","Koppar","metall"],["nickel","Nickel","metall"],["cobalt","Kobolt","metall"],["lithium","Litium","metall"],["graphite","Grafit","metall"],["rare_earths","Sällsynta jordartsmetaller","metall"],["gallium_ge","Gallium och germanium","metall"],["palladium","Palladium","metall"],["iron_ore","Järnmalm","metall"],["steel","Stål","metall"],["helium","Helium","metall"],["magnets","Permanentmagneter","metall"],["batteries","Batterier","metall"],["chips","Halvledare","metall"],
+["vlcc","Råoljetankers (VLCC)","frakt"],["product_tankers","Produkttankers","frakt"],["lng_carriers","LNG-fartyg","frakt"],["dry_bulk","Torrbulk","frakt"],["container","Containerfrakt","frakt"],["war_risk","Krigsriskförsäkring","frakt"]
+];
+const E=[
+["hormuz","crude",.9,0,"Omkring en femtedel av världens oljehandel passerar sundet"],
+["hormuz","lng",.85,0,"Ungefär en femtedel av världens LNG-handel, nästan allt från Qatar"],
+["hormuz","urea",.85,0,"Gulfländerna står för nästan hälften av världens handlade urea"],
+["hormuz","ammonia",.6,0,"Omkring 30 % av världens ammoniakexport kommer från regionen"],
+["hormuz","sulphur",.8,0,"Svavel från gas- och oljeraffinering i Gulfen är en stor del av världshandeln"],
+["hormuz","phosphate",.4,1,"Saudiarabien är en stor exportör av fosfatgödsel"],
+["hormuz","aluminium",.4,1,"Smältverk i Förenade Arabemiraten, Bahrain, Qatar och Oman"],
+["hormuz","helium",.5,1,"Qatar är en av världens största heliumproducenter"],
+["hormuz","war_risk",.95,0,"Krigsriskpremierna för fartyg i området rusar"],
+["hormuz","vlcc",.9,0,"Få redare vågar passera, och fartyg som fastnar eller tar omvägar binder tonnage"],
+["hormuz","product_tankers",.6,0,"Gulfen exporterar diesel, jetbränsle och nafta"],
+["hormuz","lng_carriers",.6,0,"LNG-fartyg fastnar eller omdirigeras"],
+["redsea","container",.85,0,"Omvägen runt Godahoppsudden förlänger resan med 10–14 dagar"],
+["redsea","war_risk",.8,0,"Attacker mot handelsfartyg höjer premierna"],
+["redsea","product_tankers",.5,0,"Viktig led för diesel från Mellanöstern och Indien till Europa"],
+["redsea","crude",.3,0,"Saudisk export via Yanbu går genom Bab el-Mandeb"],
+["redsea","lng_carriers",.3,0,"LNG till Europa tar längre väg"],
+["redsea","bunker",.35,0,"Längre resor ökar efterfrågan på fartygsbränsle"],
+["suez","container",.8,0,"Huvudleden mellan Asien och Europa"],
+["suez","product_tankers",.4,0,"Produkttransporter mellan öst och väst"],
+["suez","dry_bulk",.3,0,"Spannmål och kol mellan Svarta havet och Asien"],
+["suez","crude",.2,0,"SUMED-ledningen och tankers norrut"],
+["panama","container",.5,0,"Viktig led mellan USA:s östkust och Asien"],
+["panama","dry_bulk",.5,0,"Spannmål från Mexikanska golfen till Asien"],
+["panama","lng_carriers",.4,0,"Amerikansk LNG till Asien"],
+["panama","corn",.2,1,"Dyrare frakt för amerikansk majsexport"],
+["panama","soy",.2,1,"Dyrare frakt för amerikansk sojaexport"],
+["malacca","crude",.4,0,"Huvudleden för olja till Kina, Japan och Sydkorea"],
+["malacca","lng",.3,0,"LNG till Nordostasien"],
+["malacca","container",.6,0,"Ett av världens mest trafikerade sund för containerfartyg"],
+["malacca","dry_bulk",.4,0,"Kol, järnmalm och spannmål till Östasien"],
+["malacca","palmoil",.3,0,"Palmolja från Malaysia och Indonesien"],
+["bosporus","wheat",.6,0,"Svarta havet-regionen står för omkring 30 % av veteexporten"],
+["bosporus","corn",.4,0,"Ukrainsk och rysk majs"],
+["bosporus","sunflower",.8,0,"Merparten av världens export av solrosolja"],
+["bosporus","crude",.25,0,"Olja från Kazakstan och Ryssland via Novorossijsk"],
+["bosporus","dry_bulk",.3,0,"Spannmålsfartyg omdirigeras eller får vänta"],
+["bosporus","war_risk",.6,0,"Krigsriskpremier för Svarta havet"],
+["taiwan","chips",.95,0,"Taiwan tillverkar merparten av världens mest avancerade chip"],
+["taiwan","container",.6,0,"Taiwansundet är en huvudled för containertrafiken i Östasien"],
+["taiwan","war_risk",.7,0,"Försäkringspremier i Östasien"],
+["taiwan","lng",.25,0,"LNG till Taiwan, Japan och Sydkorea"],
+["russia","crude",.6,0,"Omkring en tiondel av världens oljeproduktion"],
+["russia","refined",.6,0,"Stor exportör av diesel och andra raffinerade produkter"],
+["russia","gas_eu",.5,0,"Kvarvarande rörgas och LNG till Europa"],
+["russia","wheat",.6,1,"Världens största veteexportör"],
+["russia","ammonia",.4,1,"Stor exportör av ammoniak"],
+["russia","urea",.4,1,"Stor exportör av urea"],
+["russia","potash",.4,1,"En av de största kaliproducenterna"],
+["russia","nickel",.4,1,"Nornickel är en stor producent av högren nickel"],
+["russia","palladium",.8,1,"Omkring 40 % av världens palladium"],
+["russia","aluminium",.3,1,"Rusal är en av de största aluminiumproducenterna"],
+["russia","uranium",.5,2,"En stor del av världens kapacitet för urananrikning"],
+["russia","coal",.3,1,"Stor exportör av energikol"],
+["russia","product_tankers",.4,0,"Sanktioner och skuggflotta ändrar handelsmönstren"],
+["ukraine","wheat",.5,1,"Stor veteexportör"],
+["ukraine","corn",.6,1,"En av världens största majsexportörer"],
+["ukraine","sunflower",.8,1,"Världens största producent av solrosolja"],
+["ukraine","iron_ore",.2,1,"Järnmalm och stål"],
+["qatar","lng",.9,0,"Omkring en femtedel av världens LNG-export"],
+["qatar","helium",.8,1,"Biprodukt från gasbehandlingen i Ras Laffan"],
+["qatar","urea",.4,1,"Qafco är en av världens största ureaproducenter"],
+["qatar","aluminium",.2,1,"Qatalum, gasdrivet smältverk"],
+["saudi","crude",.7,0,"Världens största oljeexportör"],
+["saudi","phosphate",.4,1,"Stor exportör av fosfatgödsel"],
+["saudi","urea",.3,1,"Stor ureaexportör"],
+["opec","crude",.8,0,"Produktionsbeslut slår direkt mot oljepriset"],
+["iran","crude",.3,0,"Export främst till Kina"],
+["iran","urea",.3,1,"Stor ureaexportör"],
+["china","rare_earths",.95,1,"Runt 90 % av raffineringen av sällsynta jordartsmetaller"],
+["china","gallium_ge",.9,1,"Dominerar produktionen av gallium och germanium"],
+["china","graphite",.8,1,"Dominerar förädlingen av grafit till batterier"],
+["china","lithium",.4,1,"En stor del av litiumraffineringen"],
+["china","iron_ore",.7,1,"Köper omkring 70 % av världens sjöburna järnmalm"],
+["china","copper",.5,1,"Drygt halva världens kopparförbrukning"],
+["china","steel",.5,1,"Kinas stålexport påverkar priserna globalt"],
+["china","phosphate",.5,1,"Exportkvoter för fosfatgödsel"],
+["china","urea",.4,1,"Exportstopp eller kvoter för urea"],
+["china","soy",.5,1,"Världens största sojaköpare"],
+["china","coal",.4,1,"Inhemsk produktion och import styr priset"],
+["china","dry_bulk",.5,0,"Råvaruimporten driver efterfrågan på bulkfartyg"],
+["china","container",.4,0,"Exportvolymerna driver containerfrakten"],
+["drc","cobalt",.9,0,"Omkring tre fjärdedelar av världens kobolt"],
+["drc","copper",.4,1,"Snabbt växande kopparproduktion"],
+["chile_peru","copper",.8,0,"Omkring en tredjedel av världens kopparbrytning"],
+["chile_peru","lithium",.5,1,"Chile är en av de största litiumproducenterna"],
+["indonesia","nickel",.9,0,"Mer än halva världens nickelproduktion"],
+["indonesia","coal",.6,0,"Världens största exportör av energikol"],
+["indonesia","palmoil",.8,1,"Världens största palmoljeproducent"],
+["indonesia","aluminium",.2,1,"Bauxit och nya smältverk"],
+["australia","iron_ore",.8,0,"Världens största järnmalmsexportör"],
+["australia","coal",.6,0,"Stor exportör av kokskol"],
+["australia","lithium",.6,1,"Världens största producent av litiummalm"],
+["australia","lng",.4,0,"En av de största LNG-exportörerna"],
+["australia","wheat",.3,2,"Stor veteexportör"],
+["guinea","aluminium",.4,2,"Världens största exportör av bauxit"],
+["zimbabwe","lithium",.3,1,"Afrikas största litiumproducent"],
+["brazil","soy",.8,2,"Världens största sojaexportör"],
+["brazil","corn",.5,2,"En av de största majsexportörerna"],
+["brazil","sugar",.7,2,"Världens största sockerexportör"],
+["brazil","iron_ore",.5,0,"Näst största exportören av järnmalm"],
+["argentina","soy",.5,2,"Största exportören av sojamjöl och sojaolja"],
+["argentina","corn",.4,2,"Stor majsexportör"],
+["argentina","wheat",.3,2,"Stor veteexportör"],
+["argentina","lithium",.3,1,"Litium från saltsjöar"],
+["usa_gulf","refined",.6,0,"Många raffinaderier längs Mexikanska golfen"],
+["usa_gulf","crude",.4,0,"Oljeproduktion till havs och exporthamnar"],
+["usa_gulf","lng",.5,0,"USA är världens största LNG-exportör"],
+["usa_gulf","corn",.3,0,"Spannmålsexport via Mississippi och New Orleans"],
+["usa_gulf","soy",.3,0,"Sojaexport via golfhamnarna"],
+["canada","potash",.8,1,"Omkring en tredjedel av världens kali"],
+["canada","wheat",.3,2,"Stor veteexportör"],
+["canada","uranium",.4,2,"Stor uranproducent"],
+["canada","crude",.3,0,"Stor oljeexportör till USA"],
+["belarus","potash",.5,1,"Belaruskali är en av de största kaliproducenterna"],
+["morocco","phosphate",.7,1,"Omkring 70 % av världens fosfatreserver"],
+["india","rice",.8,0,"Omkring 40 % av världens risexport"],
+["india","sugar",.4,1,"Exportkvoter för socker"],
+["india","urea",.3,0,"Stora ureaupphandlingar påverkar världspriset"],
+["india","wheat",.2,1,"Exportstopp vid dålig skörd"],
+["elnino","palmoil",.5,2,"Torka i Sydostasien sänker skördarna"],
+["elnino","rice",.4,2,"Svagare monsun i Asien"],
+["elnino","wheat",.3,2,"Torka i Australien"],
+["elnino","sugar",.3,2,"Svagare monsun i Indien och Thailand"],
+["elnino","container",.2,1,"Torka sänker vattennivån i Panamakanalen"],
+["elnino","coffee",.3,2,"Torka i Vietnam och Indonesien slår mot robustakaffet"],
+["elnino","cocoa",.5,2,"Torka i Västafrika under skördesäsongen"],
+["lanina","soy",.4,2,"Torka i Argentina och södra Brasilien"],
+["lanina","corn",.4,2,"Torka i Argentina och södra Brasilien"],
+["lanina","wheat",.3,2,"Torka i Argentina och på USA:s södra slätter"],
+["brazil_drought","coffee",.8,2,"Brasilien är världens största kaffeproducent; torka under blomningen sänker nästa skörd"],
+["brazil_drought","sugar",.5,2,"Sockerröret i södra Brasilien ger mindre"],
+["brazil_drought","soy",.4,2,"Lägre avkastning i världens största sojaland"],
+["brazil_drought","corn",.4,2,"Den andra majsskörden (safrinha) är känslig för torka"],
+["brazil_drought","oj",.5,2,"Brasilien dominerar världens export av apelsinjuice"],
+["brazil_frost","coffee",.9,2,"Frost kan skada kaffeträden så att skördarna minskar i flera år"],
+["brazil_frost","sugar",.2,2,"Frost skadar sockerröret"],
+["brazil_rain","coffee",.4,2,"Regn vid fel tidpunkt ger ojämn blomning och sämre kvalitet"],
+["brazil_rain","soy",.3,1,"Försenad skörd och sådd"],
+["brazil_rain","iron_ore",.3,0,"Kraftigt regn stoppar gruvdrift och utlastning"],
+["westafrica","cocoa",.9,2,"Elfenbenskusten och Ghana står för ungefär 60 % av världens kakao"],
+["vietnam","coffee",.5,2,"Näst största kaffeproducenten, främst robusta"],
+["vietnam","rice",.3,2,"Stor risexportör"],
+["us_midwest","corn",.7,2,"USA är världens största majsproducent"],
+["us_midwest","soy",.6,2,"USA är en av de största sojaproducenterna"],
+["us_midwest","wheat",.2,2,"Vårvete på norra slätterna"],
+["mississippi","corn",.3,0,"Pråmar till exporthamnarna måste lasta lättare"],
+["mississippi","soy",.3,0,"Pråmar till exporthamnarna måste lasta lättare"],
+["mississippi","urea",.2,1,"Gödsel fraktas uppför floden inför vårsådden"],
+["rhine","refined",.3,0,"Pråmar med diesel och eldningsolja till Tyskland och Schweiz"],
+["rhine","coal",.2,0,"Kol till kraftverk och stålverk längs floden"],
+["rhine","steel",.2,1,"Stålverk får mindre råvaror"],
+["india_monsoon","rice",.6,2,"Indien är världens största risexportör"],
+["india_monsoon","sugar",.5,2,"Indien är en av de största sockerproducenterna"],
+["india_monsoon","cotton",.4,2,"Indien är en av de största bomullsproducenterna"],
+["eu_heat","power_eu",.6,0,"Kärnkraft drar ned när kylvattnet blir för varmt, och vattenkraften minskar"],
+["eu_heat","wheat",.3,2,"EU är en stor veteexportör"],
+["eu_heat","corn",.2,2,"Lägre majsskörd i Europa"],
+["blacksea_drought","wheat",.6,2,"Ryssland och Ukraina står för en stor del av veteexporten"],
+["blacksea_drought","sunflower",.5,2,"Solrosor odlas främst i dessa länder"],
+["blacksea_drought","corn",.3,2,"Ukrainsk majs"],
+["australia_drought","wheat",.5,2,"Australien är en stor veteexportör"],
+["china_hydro","aluminium",.4,1,"Smältverk i Yunnan drivs med vattenkraft och tvingas dra ned"],
+["hurricane","refined",.6,0,"Raffinaderier längs kusten stänger"],
+["hurricane","crude",.4,0,"Oljeplattformar evakueras"],
+["hurricane","lng",.5,0,"Exportterminalerna i Louisiana och Texas stänger"],
+["brazil","coffee",.7,1,"Världens största kaffeproducent"],
+["brazil","oj",.6,1,"Dominerar exporten av apelsinjuice"],
+["gas_eu","power_eu",.6,0,"Gaskraft sätter ofta elpriset i Europa"],
+["coal","power_eu",.2,0,"Kolkraft i Europa"],
+["power_eu","aluminium",.3,1,"Smältverk i Europa drar ned när elen är dyr"],
+["coffee","food_price",.1,1,"Kaffe i butik och på café"],
+["cocoa","food_price",.1,1,"Choklad och konfektyr"],
+["crude","refined",.85,0,"Råolja är raffinaderiernas största kostnad"],
+["crude","bunker",.8,0,"Fartygsbränsle följer oljepriset"],
+["crude","food_price",.15,2,"Transport, förpackning och jordbruksdiesel"],
+["lng","gas_eu",.7,0,"Europa och Asien konkurrerar om samma LNG-laster"],
+["lng","ammonia",.75,1,"Naturgas står för 70–80 % av kostnaden för ammoniak"],
+["lng","coal",.4,1,"Kraftbolag byter till kol när gasen blir dyr"],
+["lng","helium",.3,1,"Helium utvinns ur naturgas"],
+["gas_eu","ammonia",.7,1,"Europeiska gödselfabriker drar ned vid höga gaspriser"],
+["gas_eu","aluminium",.3,1,"Energiintensiva smältverk i Europa drar ned"],
+["gas_eu","steel",.2,1,"Högre energikostnader i stålverk"],
+["ammonia","urea",.9,0,"Urea tillverkas av ammoniak"],
+["ammonia","phosphate",.4,1,"DAP och MAP kräver ammoniak"],
+["sulphur","phosphate",.6,1,"Svavelsyra krävs för att göra fosforsyra"],
+["sulphur","copper",.3,1,"Svavelsyra används för lakning av koppar i Chile och Kongo"],
+["sulphur","nickel",.4,1,"Indonesisk HPAL-nickel kräver stora mängder svavelsyra"],
+["sulphur","cobalt",.2,1,"Lakning av kobolt i Kongo"],
+["urea","corn",.4,2,"Majs är mycket kvävekrävande"],
+["urea","wheat",.35,2,"Mindre gödsling sänker skördarna"],
+["urea","rice",.3,2,"Risodlingen i Asien är beroende av urea"],
+["phosphate","soy",.2,2,"Fosfor till brasiliansk soja"],
+["phosphate","corn",.2,2,"Fosfor till majs"],
+["potash","soy",.25,2,"Brasiliens sojaodling är beroende av importerat kali"],
+["potash","palmoil",.2,2,"Oljepalmer kräver mycket kali"],
+["coal","steel",.4,1,"Kokskol behövs i masugnar"],
+["coal","aluminium",.3,1,"Kinesiska smältverk drivs ofta med kolkraft"],
+["refined","food_price",.2,2,"Diesel till jordbruk och transporter"],
+["bunker","container",.3,0,"Bränsle är en stor del av fraktkostnaden"],
+["bunker","dry_bulk",.3,0,"Bränsletillägg på bulkfrakt"],
+["wheat","food_price",.5,1,"Bröd och spannmålsbaserad mat"],
+["corn","food_price",.4,1,"Foder till kött, mjölk och ägg"],
+["soy","food_price",.3,1,"Foder och matolja"],
+["rice","food_price",.5,1,"Basföda för omkring halva jordens befolkning"],
+["palmoil","food_price",.3,1,"Den mest använda matoljan"],
+["sunflower","palmoil",.4,0,"Köpare byter till andra vegetabiliska oljor"],
+["sunflower","food_price",.2,1,"Matolja"],
+["sugar","food_price",.2,1,"Socker i livsmedel"],
+["corn","wheat",.2,0,"Ersätter varandra som foder"],
+["wheat","corn",.2,0,"Ersätter varandra som foder"],
+["palmoil","soy",.2,0,"Sojaolja och palmolja ersätter varandra"],
+["rare_earths","magnets",.9,1,"Neodym och dysprosium till permanentmagneter i motorer"],
+["gallium_ge","chips",.4,1,"Används i halvledare och fiberoptik"],
+["helium","chips",.3,1,"Kylning och skyddsgas i chiptillverkning"],
+["graphite","batteries",.5,1,"Anodmaterial i litiumjonbatterier"],
+["lithium","batteries",.6,1,"Katodmaterial och elektrolyt"],
+["cobalt","batteries",.4,1,"Katodmaterial i NMC-batterier"],
+["nickel","batteries",.4,1,"Katodmaterial i NMC-batterier"],
+["nickel","steel",.3,1,"Rostfritt stål innehåller nickel"],
+["copper","batteries",.15,1,"Strömavtagare och kablage"],
+["iron_ore","steel",.6,1,"Masugnsstål kräver järnmalm"],
+["war_risk","vlcc",.5,0,"Premien läggs på fraktpriset"],
+["war_risk","container",.4,0,"Tillägg för krigsrisk"],
+["war_risk","lng_carriers",.4,0,"Tillägg för krigsrisk"],
+["war_risk","product_tankers",.4,0,"Tillägg för krigsrisk"],
+["vlcc","crude",.15,0,"Dyrare frakt höjer det levererade oljepriset i Asien"],
+["vlcc","product_tankers",.3,1,"Stora produkttankers går över till råolja när VLCC-raterna stiger"],
+["lng_carriers","gas_eu",.15,0,"Dyrare frakt höjer det levererade gaspriset"],
+["dry_bulk","wheat",.15,0,"Frakten ingår i importpriset"],
+["dry_bulk","iron_ore",.15,0,"Frakten ingår i importpriset"],
+["container","food_price",.1,1,"Importerade livsmedel blir dyrare"]
+];
+const CAT={plats:"Källa",vader:"Väder",energi:"Energi",godsel:"Gödsel",livsmedel:"Livsmedel",metall:"Metaller och industri",frakt:"Frakt och försäkring"};
+const AREAS=[["alla","Alla",null],["energi","Energi",["energi"]],["mat","Gödsel och jordbruk",["godsel","livsmedel"]],["metall","Metaller",["metall"]],["frakt","Frakt",["frakt"]]];
+const TYPES=["Stängning eller blockad","Krig eller konflikt","Sanktion","Exportstopp eller kvot","Väder eller klimat","Olycka eller haveri","Strejk","Politiskt beslut","Diplomati eller avspänning","Annat"];
+const SECT={olja:"Oljeproducenter utanför de störda regionerna",raff:"Raffinaderier",lngx:"LNG-exportörer utanför de störda regionerna",kol:"Kolgruvor",uran:"Uranproducenter",godsel:"Gödselproducenter utanför de störda regionerna",gruvor:"Gruvbolag, basmetaller",kritiska:"Producenter av kritiska mineral utanför Kina",alu:"Aluminiumproducenter utanför de störda regionerna",stal:"Stålverk",tank:"Tankrederier",lngred:"LNG-rederier",bulk:"Torrbulkrederier",cont:"Containerrederier",odlare:"Jordbruk och spannmålsexportörer",flyg:"Flygbolag",logistik:"Åkerier och logistik",kemi:"Kemi- och plastindustri",energiint:"Energiintensiv industri i Europa",livs:"Livsmedelsindustri",dagl:"Dagligvaruhandel och konsumentvaror",konf:"Choklad- och konfektyrtillverkare",kaffe:"Kafferosterier och kaffekedjor",textil:"Textil och kläder",bil:"Bil- och elbilstillverkare",elek:"Elektronik och halvledare",vind:"Vindkraft",bygg:"Bygg och verkstad",bonde:"Jordbrukare (insatskostnader)"};
+const SMAP={crude:[["olja",.8],["flyg",-.4],["kemi",-.3],["raff",-.2]],refined:[["raff",.6],["flyg",-.7],["logistik",-.4]],lng:[["lngx",.8]],gas_eu:[["kemi",-.5],["energiint",-.6]],power_eu:[["energiint",-.6]],coal:[["kol",.8],["stal",-.2]],uranium:[["uran",.8]],bunker:[["logistik",-.2]],
+ammonia:[["godsel",.6],["bonde",-.3]],urea:[["godsel",.7],["bonde",-.4]],phosphate:[["godsel",.6],["bonde",-.3]],potash:[["godsel",.7],["bonde",-.3]],sulphur:[["gruvor",-.15],["godsel",-.15]],
+wheat:[["odlare",.5],["livs",-.4]],corn:[["odlare",.5],["livs",-.4]],soy:[["odlare",.5],["livs",-.3]],rice:[["odlare",.4],["livs",-.3]],palmoil:[["odlare",.3],["livs",-.3]],sunflower:[["livs",-.3]],sugar:[["odlare",.3],["livs",-.3],["konf",-.2]],coffee:[["kaffe",-.7],["odlare",.2]],cocoa:[["konf",-.8]],oj:[["livs",-.2]],cotton:[["textil",-.6],["odlare",.2]],food_price:[["dagl",-.4]],
+aluminium:[["alu",.7],["bil",-.15]],copper:[["gruvor",.7],["bygg",-.2]],nickel:[["gruvor",.5],["kritiska",.3]],cobalt:[["kritiska",.7]],lithium:[["kritiska",.7]],graphite:[["kritiska",.7]],rare_earths:[["kritiska",.8]],gallium_ge:[["kritiska",.6]],palladium:[["gruvor",.4],["bil",-.2]],iron_ore:[["gruvor",.6],["stal",-.4]],steel:[["stal",.5],["bygg",-.3],["bil",-.15]],helium:[["elek",-.2]],magnets:[["bil",-.4],["vind",-.4]],batteries:[["bil",-.5]],chips:[["elek",-.7],["bil",-.3]],
+vlcc:[["tank",.9]],product_tankers:[["tank",.6]],lng_carriers:[["lngred",.9]],dry_bulk:[["bulk",.9]],container:[["cont",.8],["dagl",-.2]]};
+function sectors(items){
+  const s={};
+  for(const t of items){const m=SMAP[t.id];if(!m)continue;const v=Math.max(-1,Math.min(1,t.v));
+    for(const [k,w] of m){const o=s[k]??={k,v:0,via:[]};o.v+=v*w;o.via.push([t.id,v*w])}}
+  return Object.values(s).filter(o=>Math.abs(o.v)>=.05);
+}
+function renderSectors(items){
+  const all=sectors(items),mx=Math.max(.01,...all.map(o=>Math.abs(o.v)));
+  const row=(o,c)=>{const via=o.via.filter(x=>Math.sign(x[1])===Math.sign(o.v)).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3).map(x=>{const l=NODE[x[0]].l;return /^[A-ZÅÄÖ][a-zåäö]/.test(l)?l[0].toLowerCase()+l.slice(1):l});
+    const r=Math.abs(o.v)/mx;return `<li><b>${esc(SECT[o.k])}</b><span style="float:right;font-size:13px;color:var(--mute)">${r>=.66?"Starkt":r>=.33?"Måttligt":"Svagt"}</span><div class="bar"><i style="width:${Math.round(r*100)}%;background:${c}"></i></div><small>Via ${esc(via.join(", "))}</small></li>`};
+  const w=all.filter(o=>o.v>0).sort((a,b)=>b.v-a.v).slice(0,8),l=all.filter(o=>o.v<0).sort((a,b)=>a.v-b.v).slice(0,8);
+  $("#swin").innerHTML=w.map(o=>row(o,"var(--slate)")).join("")||'<li><small>Inget tydligt</small></li>';
+  $("#slose").innerHTML=l.map(o=>row(o,"var(--red)")).join("")||'<li><small>Inget tydligt</small></li>';
+}
+const SEV=[0,.25,.65,1],SEVN=["","Låg","Medel","Hög"],LAG=["inom dagar","inom veckor","inom månader"];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NODE={};N.forEach(([id,l,c])=>NODE[id]={id,l,c});
+const OUT={},EDGES=E.map(([f,t,w,lag,note])=>({f,t,w,lag,note,k:f+"__"+t}));
+EDGES.forEach(e=>(OUT[e.f]??=[]).push(e));
+const edgeOf=(f,t)=>(OUT[f]||[]).find(e=>e.t===t);
+let W={},WB={},WL={},events=[],repoEv=[],localEv=[],focus=null,showAll=false,area="alla",limit=24;
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const wOf=e=>W[e.k]??e.w;
+function mergeW(){W={...WB,...WL}}
+function mergeEv(){events=[...repoEv,...localEv]}
+const col=c=>`var(--c-${c})`;
+const isSrc=id=>NODE[id].c==="plats"||NODE[id].c==="vader";
+
+function spread(trigs,sev,dir){
+  const s0=SEV[sev]||.7,best={};
+  const q=trigs.filter(id=>NODE[id]).map(id=>({id,s:s0,path:[id],lag:0}));
+  while(q.length){
+    q.sort((a,b)=>b.s-a.s);
+    const it=q.shift();
+    if(best[it.id]&&best[it.id].s>=it.s)continue;
+    best[it.id]=it;
+    if(it.path.length>5)continue;
+    for(const e of OUT[it.id]||[]){
+      const ns=it.s*wOf(e);
+      if(ns<.05||it.path.includes(e.t)||(best[e.t]&&best[e.t].s>=ns))continue;
+      q.push({id:e.t,s:ns,path:[...it.path,e.t],lag:Math.max(it.lag,e.lag)});
+    }
+  }
+  for(const k in best)best[k].v=best[k].s*(dir<0?-1:1);
+  return best;
+}
+function combine(evs){
+  const tot={};
+  for(const ev of evs){
+    const b=spread(ev.triggers,ev.severity,ev.direction);
+    for(const id in b){
+      const r=b[id],t=tot[id]??={id,v:0,best:null,n:0};
+      t.v+=r.v;t.n++;
+      if(!t.best||Math.abs(r.v)>Math.abs(t.best.v))t.best={...r,ev};
+    }
+  }
+  return Object.values(tot).filter(t=>Math.abs(t.v)>=.04).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));
+}
+const lvl=v=>{const a=Math.abs(v);return a>=.6?"Hög":a>=.3?"Medel":"Låg"};
+const pct=v=>Math.round(Math.min(1,Math.abs(v))*100);
+
+function clean(d,id){
+  const trig=Array.isArray(d.triggers)?d.triggers.filter(x=>typeof x==="string"&&NODE[x]):[];
+  const sev=[1,2,3].includes(+d.severity)?+d.severity:2;
+  return {local:!!d.local,id,title:String(d.title||"Namnlös händelse"),date:String(d.date||""),type:String(d.type||""),summary:String(d.summary||""),source:String(d.source||""),sourceName:String(d.sourceName||""),status:d.status==="avslutad"?"avslutad":"aktiv",origin:d.local?"lokal":d.origin==="auto"?"auto":"manuell",direction:+d.direction<0?-1:1,severity:sev,triggers:trig};
+}
+const active=()=>events.filter(e=>e.status==="aktiv");
+const current=()=>{if(focus){const f=events.find(e=>e.id===focus);if(f)return[f];focus=null}return active()};
+
+function renderEvents(){
+  const list=(showAll?events:active()).slice().sort((a,b)=>b.date.localeCompare(a.date));
+  const ul=$("#evlist");
+  if(!list.length){ul.innerHTML=`<li class="empty">${events.length?"Inga aktiva händelser. Välj Alla för att se avslutade.":"Inga händelser ännu. Lägg till en, eller vänta på nästa nyhetsskanning."}</li>`;return}
+  ul.innerHTML=list.map(e=>{
+    const src=/^https:\/\//.test(e.source)?`<a href="${esc(e.source)}" target="_blank" rel="noopener">${esc(e.sourceName||"Källa")}</a>`:"";
+    const trig=e.triggers.map(t=>NODE[t].l).join(", ");
+    return `<li class="ev${e.direction<0?" relief":""}${e.status==="avslutad"?" ended":""}${focus===e.id?" on":""}" data-id="${esc(e.id)}" tabindex="0" aria-label="${esc(e.title)}">
+      <div class="meta"><span>${esc(e.date)}</span><span>${esc(e.type)}</span><span class="pill">${e.origin}</span>${e.status==="avslutad"?'<span class="pill">avslutad</span>':""}</div>
+      <h3>${esc(e.title)}</h3><p>${esc(e.summary)}</p>
+      <div class="meta" style="margin-top:6px"><span>${e.direction<0?'<span class="down">Lättnad</span>':'<span class="up">Störning</span>'} · allvar ${SEVN[e.severity].toLowerCase()}</span><span>Slår mot: ${esc(trig||"inget valt")}</span>${src}</div>
+      ${e.local?'<div class="acts"><button data-a="del">Ta bort</button><button data-a="copy">Kopiera som JSON</button></div>':""}</li>`}).join("");
+}
+
+function renderImpact(){
+  const evs=current(),items=combine(evs);
+  const res=items.filter(t=>!isSrc(t.id));
+  const strong=res.filter(t=>Math.abs(t.v)>=.3).length;
+  $("#stats").innerHTML=`<b>${active().length}</b> aktiva händelser · <b>${strong}</b> råvaror med medel eller hög påverkan`;
+  if(!evs.length){$("#find").textContent="Väntad påverkan";$("#findsub").textContent="Inga aktiva händelser att räkna på.";$("#implist").innerHTML="";$("#more").innerHTML="";drawGraph([]);renderSectors([]);return}
+  const top=res.slice(0,3).map(t=>{const l=NODE[t.id].l;return /^[A-ZÅÄÖ][a-zåäö]/.test(l)?l[0].toLowerCase()+l.slice(1):l});
+  $("#find").textContent=top.length?`Störst väntad påverkan: ${top.slice(0,-1).join(", ")}${top.length>1?" och ":""}${top.at(-1)}`:"Ingen tydlig påverkan";
+  $("#findsub").textContent=focus?`Visar händelsen ”${evs[0].title}”.`:`Visar alla ${evs.length} aktiva händelser tillsammans. Klicka på en händelse för att se den ensam.`;
+  drawGraph(items);renderSectors(items);
+  const A=AREAS.find(a=>a[0]===area)[2];
+  const shown=res.filter(t=>!A||A.includes(NODE[t.id].c));
+  $("#implist").innerHTML=shown.slice(0,limit).map(t=>{
+    const n=NODE[t.id],p=t.best.path,last=p.length>1?edgeOf(p[p.length-2],p[p.length-1]):null;
+    const up=t.v>0;
+    return `<li class="imp"><div class="ih"><span class="dot" style="background:${col(n.c)}"></span><b>${esc(n.l)}</b><span class="${up?"up":"down"}">${up?"↑":"↓"}</span><span class="lv">${lvl(t.v)} · ${pct(t.v)}</span></div>
+    <div class="bar"><i style="width:${pct(t.v)}%;background:${col(n.c)}"></i></div>
+    <p class="chain">${p.map(x=>esc(NODE[x].l)).join(" → ")} · ${LAG[t.best.lag]}</p>${last?`<p class="why">${esc(last.note)}</p>`:""}${t.n>1?`<p class="why">Påverkas av ${t.n} händelser.</p>`:""}</li>`}).join("")||'<li class="empty">Ingen påverkan inom det här området.</li>';
+  $("#more").innerHTML=shown.length>limit?`<button id="morebtn">Visa alla ${shown.length}</button>`:"";
+}
+
+function drawGraph(items){
+  const svg=$("#g"),fig=$("#fig"),cw=fig.parentNode.clientWidth-24;
+  if(!items.length||cw<520){fig.hidden=!items.length||cw<520;svg.innerHTML="";return}
+  fig.hidden=false;
+  const cols=[];
+  for(const it of items){const d=Math.min(it.best.path.length-1,4);(cols[d]??=[]).push(it)}
+  for(let i=0;i<cols.length;i++)cols[i]??=[];
+  const nc=cols.length,colW=cw/nc,bw=Math.min(210,colW-26),rh=34,top=30,maxR=9;
+  const pos={};let rows=0,out="";
+  const heads=["Källa","Första ledet","Andra ledet","Tredje ledet","Fjärde ledet och längre"];
+  cols.forEach((c,i)=>{
+    c.sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));
+    const vis=c.slice(0,maxR);rows=Math.max(rows,vis.length+(c.length>maxR?1:0));
+    vis.forEach((it,j)=>pos[it.id]={x:i*colW,y:top+j*rh,it});
+    out+=`<text x="${i*colW+2}" y="14" font-size="12" font-weight="600" fill="var(--mute)">${heads[i]}</text>`;
+    if(c.length>maxR)out+=`<text x="${i*colW+6}" y="${top+maxR*rh+16}" font-size="12" fill="var(--mute)">+${c.length-maxR} till i listan</text>`;
+  });
+  const H=top+rows*rh+8;
+  let lines="",boxes="";
+  for(const id in pos){
+    const {x,y,it}=pos[id],p=it.best.path,par=p.length>1?pos[p[p.length-2]]:null,c=col(NODE[id].c);
+    if(par){const x1=par.x+bw,y1=par.y+13,x2=x,y2=y+13,m=(x1+x2)/2;
+      lines+=`<path d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}" fill="none" style="stroke:${c}" stroke-width="${(1+Math.min(1,Math.abs(it.v))*6).toFixed(1)}" stroke-opacity=".5"${it.v<0?' stroke-dasharray="5 4"':""}/>`}
+    const maxC=Math.max(4,Math.floor((bw-46)/6.7)),lab=NODE[id].l.length>maxC?NODE[id].l.slice(0,maxC-1)+"…":NODE[id].l;
+    boxes+=`<g><title>${esc(NODE[id].l)}: ${pct(it.v)}</title><rect x="${x}" y="${y}" width="${bw}" height="26" rx="4" style="fill:var(--card);stroke:var(--line)"/><rect x="${x}" y="${y}" width="5" height="26" rx="2" style="fill:${c}"/><text x="${x+12}" y="${y+17.5}" font-size="12.5" style="fill:var(--ink)">${esc(lab)}</text><text x="${x+bw-8}" y="${y+17.5}" font-size="12" font-weight="600" text-anchor="end" style="fill:${it.v<0?"var(--c-livsmedel)":"var(--ink)"}">${pct(it.v)}</text></g>`;
+  }
+  svg.setAttribute("viewBox",`0 0 ${cw} ${H}`);svg.setAttribute("height",H);
+  svg.innerHTML=out+lines+boxes;
+}
+
+function renderAreas(){$("#areas").innerHTML=AREAS.map(a=>`<button data-k="${a[0]}" aria-pressed="${a[0]===area}">${a[1]}</button>`).join("")}
+
+/* Beroendekartan */
+function buildTable(){
+  $("#wt tbody").innerHTML=EDGES.map(e=>`<tr data-k="${e.k}" data-s="${esc((NODE[e.f].l+" "+NODE[e.t].l+" "+e.note).toLowerCase())}"><td><span class="dot" style="display:inline-block;background:${col(NODE[e.f].c)};margin-right:6px"></span>${esc(NODE[e.f].l)}</td><td><span class="dot" style="display:inline-block;background:${col(NODE[e.t].c)};margin-right:6px"></span>${esc(NODE[e.t].l)}</td><td class="wcell"><input type="number" min="0" max="1" step="0.05" value="${e.w}" aria-label="Vikt ${esc(NODE[e.f].l)} till ${esc(NODE[e.t].l)}"><button class="rs" hidden>Återställ</button></td><td>${LAG[e.lag]}</td><td>${esc(e.note)}</td></tr>`).join("");
+  $("#wcount").textContent=`${EDGES.length} regler`;
+}
+function syncWeights(){
+  for(const tr of document.querySelectorAll("#wt tbody tr")){
+    const k=tr.dataset.k,e=EDGES.find(x=>x.k===k),inp=tr.querySelector("input"),chg=k in WL&&WL[k]!==(WB[k]??e.w);
+    tr.classList.toggle("chg",chg);tr.querySelector(".rs").hidden=!chg;
+    if(document.activeElement!==inp)inp.value=wOf(e);
+  }
+}
+
+/* Formulär */
+let pick=new Set();
+function renderPicker(){
+  const q=$("#f_q").value.trim().toLowerCase();
+  const list=N.filter(([id,l])=>!q||l.toLowerCase().includes(q)||pick.has(id));
+  $("#f_trig").innerHTML=list.map(([id,l,c])=>`<button type="button" data-id="${id}" aria-pressed="${pick.has(id)}"><span class="dot" style="background:${col(c)}"></span>${esc(l)}</button>`).join("");
+  $("#f_cnt").textContent=pick.size?`(${pick.size} valda)`:"";
+  const prev=combine([{triggers:[...pick],severity:+$("#f_sev").value,direction:+$("#f_dir").value}]).filter(t=>!isSrc(t.id)).slice(0,6);
+  $("#f_prev").textContent=prev.length?"Förhandsvisning: "+prev.map(t=>`${NODE[t.id].l} ${pct(t.v)}`).join(" · "):"";
+}
+function openForm(){
+  $("#formwrap").hidden=false;
+  if(!$("#f_date").value){const d=new Date();$("#f_date").value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+  renderPicker();$("#formwrap").scrollIntoView({behavior:"smooth"});$("#f_title").focus({preventScroll:true});
+}
+$("#f_type").innerHTML=TYPES.map(t=>`<option>${t}</option>`).join("");
+
+/* Händelser i UI */
+function renderAll(){renderEvents();renderImpact()}
+$("#fa").onclick=()=>{showAll=false;$("#fa").setAttribute("aria-pressed","true");$("#fl").setAttribute("aria-pressed","false");renderEvents()};
+$("#fl").onclick=()=>{showAll=true;$("#fl").setAttribute("aria-pressed","true");$("#fa").setAttribute("aria-pressed","false");renderEvents()};
+$("#allbtn").onclick=()=>{focus=null;renderAll()};
+$("#addbtn").onclick=openForm;
+$("#f_cancel").onclick=()=>{$("#formwrap").hidden=true};
+$("#areas").onclick=e=>{const b=e.target.closest("button");if(!b)return;area=b.dataset.k;limit=24;renderAreas();renderImpact()};
+$("#more").onclick=e=>{if(e.target.id==="morebtn"){limit=999;renderImpact()}};
+const evlist=$("#evlist");
+evlist.onclick=async e=>{
+  const li=e.target.closest(".ev");if(!li)return;
+  const id=li.dataset.id,ev=events.find(x=>x.id===id),a=e.target.closest("button")?.dataset.a;
+  if(e.target.closest("a"))return;
+  if(!a){focus=focus===id?null:id;renderAll();return}
+  const b=e.target.closest("button");
+  if(a==="copy"){const {local,origin,...rest}=ev;copy(JSON.stringify({...rest,origin:"manuell"},null,1),b);return}
+  if(a==="del"){if(b.dataset.sure){localEv=localEv.filter(x=>x.id!==id);LS.set("wrm-events",localEv);if(focus===id)focus=null;mergeEv();renderAll()}else{b.dataset.sure=1;b.textContent="Klicka igen för att ta bort"}}
+};
+evlist.onkeydown=e=>{if(e.key==="Enter"&&e.target.classList.contains("ev")){e.target.click()}};
+$("#f_q").oninput=renderPicker;$("#f_sev").onchange=renderPicker;$("#f_dir").onchange=renderPicker;
+$("#f_trig").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.id;pick.has(id)?pick.delete(id):pick.add(id);renderPicker()};
+$("#evform").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!pick.size){$("#f_msg").textContent="Välj minst en sak som händelsen slår mot.";return}
+  const title=$("#f_title").value.trim(),date=$("#f_date").value;
+  const id=(date+"-"+title.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-")).slice(0,60).replace(/-+$/,"")+"-"+Math.random().toString(36).slice(2,6);
+  const src=$("#f_src").value.trim();
+  const d={title,date,type:$("#f_type").value,direction:+$("#f_dir").value,severity:+$("#f_sev").value,summary:$("#f_sum").value.trim(),source:/^https:\/\//.test(src)?src:"",sourceName:src?(()=>{try{return new URL(src).hostname.replace(/^www\./,"")}catch{return""}})():"",triggers:[...pick],status:"aktiv",local:true};
+  localEv.push(clean(d,id));LS.set("wrm-events",localEv);mergeEv();
+  e.target.reset();pick=new Set();$("#f_msg").textContent="";focus=id;$("#formwrap").hidden=true;renderAll();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+$("#wq").oninput=()=>{const q=$("#wq").value.trim().toLowerCase();let n=0;for(const tr of document.querySelectorAll("#wt tbody tr")){const ok=!q||tr.dataset.s.includes(q);tr.hidden=!ok;if(ok)n++}$("#wcount").textContent=q?`${n} av ${EDGES.length} regler`:`${EDGES.length} regler`};
+$("#wt").addEventListener("change",async e=>{
+  if(e.target.tagName!=="INPUT")return;
+  const k=e.target.closest("tr").dataset.k;let w=Math.max(0,Math.min(1,parseFloat(e.target.value)));
+  if(isNaN(w))return;WL[k]=w;LS.set("wrm-weights",WL);mergeW();syncWeights();renderImpact();
+});
+$("#wt").addEventListener("click",async e=>{
+  if(!e.target.classList.contains("rs"))return;
+  const k=e.target.closest("tr").dataset.k;delete WL[k];LS.set("wrm-weights",WL);mergeW();syncWeights();renderImpact();
+});
+addEventListener("claude:export",e=>e.detail.setRows("#evlist",events.map(x=>({Datum:x.date,Händelse:x.title,Typ:x.type,Status:x.status,Riktning:x.direction<0?"Lättnad":"Störning",Allvar:SEVN[x.severity],"Slår mot":x.triggers.map(t=>NODE[t].l).join(", "),Beskrivning:x.summary,Källa:x.source}))));
+const ro=new ResizeObserver(()=>renderImpact());ro.observe($("#fig").parentNode);
+
+renderAreas();buildTable();renderAll();
+$("#stats").textContent="Laddar händelser…";
+function copy(t,b){const ok=()=>{const o=b.textContent;b.textContent="Kopierat";setTimeout(()=>b.textContent=o,1600)};
+  const show=()=>{$("#copybox").hidden=false;$("#copybox").value=t;$("#copybox").scrollIntoView({block:"center"})};
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(ok,show);else show()}
+$("#wcopy").onclick=e=>copy(JSON.stringify({...WB,...WL},null,1),e.target);
+localEv=LS.get("wrm-events",[]).map(d=>clean({...d,local:true},d.id));WL=LS.get("wrm-weights",{});mergeW();mergeEv();
+(async()=>{
+  try{
+    const t=Date.now(),[er,wr]=await Promise.all([fetch("events.json?t="+t),fetch("weights.json?t="+t)]);
+    if(!er.ok)throw new Error("events.json svarade "+er.status);
+    const ed=await er.json();
+    repoEv=(Array.isArray(ed.events)?ed.events:[]).map((d,i)=>clean({...d,local:false},String(d.id||"ev"+i)));
+    if(ed.lastRun)$("#scan").textContent=`Senaste nyhetsskanning: ${String(ed.lastRun).slice(0,16).replace("T"," ")}${ed.note?" · "+String(ed.note):""}`;
+    if(wr.ok){const wd=await wr.json();WB={};for(const k in wd){const w=+wd[k];if(w>=0&&w<=1)WB[k]=w}}
+  }catch(err){$("#dbmsg").textContent="Kunde inte läsa händelserna: "+err.message}
+  mergeW();mergeEv();syncWeights();renderAll();
+})();
+}
+</script>
+</body>
+</html>
