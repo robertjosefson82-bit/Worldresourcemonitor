@@ -1,7 +1,58 @@
 {
- "lastRun": "2026-12-20T21:15",
- "note": "Flyttad från Claude-versionen",
+ "lastRun": "2026-12-20T21:18",
+ "note": "6 nya, 1 avslutad",
  "events": [
+  {
+   "date": "2026-12-19",
+   "direction": 1,
+   "origin": "auto",
+   "severity": 3,
+   "source": "https://www.aljazeera.com/news/2026/12/19/iran-targets-ship-to-ship-transfers-can-it-drive-down-hormuz-shipping",
+   "sourceName": "aljazeera.com",
+   "status": "aktiv",
+   "summary": "Iran har breddat attackerna mot tankfartyg och hotar även omlastningar mellan fartyg i Omanbukten, som blivit en viktig väg runt blockaden. Flera tankfartyg rapporterades träffade på kort tid, och Iran stängde tillfälligt sundet helt den 19–20 december. Samtalen om att avsluta kriget står still.",
+   "title": "Iran trappar upp attackerna mot tankfartyg kring Hormuz",
+   "triggers": [
+    "vlcc",
+    "war_risk",
+    "crude"
+   ],
+   "type": "Krig eller konflikt",
+   "id": "2026-12-19-hormuz-tankervag"
+  },
+  {
+   "date": "2026-12-18",
+   "direction": 1,
+   "origin": "auto",
+   "severity": 1,
+   "source": "https://kyivindependent.com/ukraine-reportedly-strikes-russias-ilsky-oil-refinery/",
+   "sourceName": "kyivindependent.com",
+   "status": "aktiv",
+   "summary": "Ukrainas generalstab bekräftar en attack mot Ilskij-raffinaderiet i Krasnodar, där minst en lagringstank brann. Attacken kommer när ryska raffinaderier redan kör med kraftigt minskad kapacitet efter en lång rad drönarangrepp.",
+   "title": "Ukraina slår mot Ilskijs oljeraffinaderi i södra Ryssland",
+   "triggers": [
+    "refined"
+   ],
+   "type": "Krig eller konflikt",
+   "id": "2026-12-18-ilsky-raffinaderi"
+  },
+  {
+   "date": "2026-12-17",
+   "direction": 1,
+   "origin": "auto",
+   "severity": 2,
+   "source": "https://www.insurancejournal.com/news/international/2026/12/17/896278.htm",
+   "sourceName": "insurancejournal.com",
+   "status": "aktiv",
+   "summary": "EU:s 22:a sanktionspaket stoppar alla tjänster till olje- och LNG-fartyg som är försäkrade i Ryssland och lägger till 74 fartyg på skuggflottans svarta lista, som nu omfattar 735 fartyg.",
+   "title": "EU förbjuder tjänster till ryskförsäkrade olje- och LNG-tankers",
+   "triggers": [
+    "crude",
+    "lng"
+   ],
+   "type": "Sanktion",
+   "id": "2026-12-17-eu-sanktionspaket-22"
+  },
   {
    "id": "2026-12-16-conab-majs",
    "date": "2026-12-16",
@@ -17,6 +68,39 @@
     "corn"
    ],
    "type": "Väder eller klimat"
+  },
+  {
+   "date": "2026-12-16",
+   "direction": 1,
+   "origin": "auto",
+   "severity": 2,
+   "source": "https://metalscost.com/news/congo-customs-holds-exports-45-copper-cobalt-firms-fuel-use",
+   "sourceName": "metalscost.com",
+   "status": "aktiv",
+   "summary": "Tullen i Haut-Katanga har beordrat att exporten från 45 gruvbolag ska hållas kvar tills de redovisat sin bränsleanvändning. Det kommer ovanpå det totala koboltexportstopp som gäller sedan 30 november.",
+   "title": "Kongo håller inne export från 45 koppar- och koboltbolag",
+   "triggers": [
+    "copper",
+    "cobalt"
+   ],
+   "type": "Exportstopp eller kvot",
+   "id": "2026-12-16-kongo-koppar-export"
+  },
+  {
+   "date": "2026-12-16",
+   "direction": 1,
+   "origin": "auto",
+   "severity": 2,
+   "source": "https://www.rivieramm.com/news-content-hub/four-missing-feared-dead-after-attack-sinks-saudi-tanker-off-djibouti-90915",
+   "sourceName": "rivieramm.com",
+   "status": "aktiv",
+   "summary": "Det lilla saudiägda tankfartyget Lilac sjönk efter en projektilattack nära Bab el-Mandeb, och fyra besättningsmän saknas. Houthirebellerna misstänks ligga bakom som en del av sin blockad mot saudisk sjöfart.",
+   "title": "Saudiägt tankfartyg sänks utanför Djibouti",
+   "triggers": [
+    "redsea"
+   ],
+   "type": "Krig eller konflikt",
+   "id": "2026-12-16-lilac-djibouti"
   },
   {
    "id": "2026-12-14-brasilien-kaffe-regn",
@@ -35,6 +119,23 @@
    "type": "Väder eller klimat"
   },
   {
+   "date": "2026-12-14",
+   "direction": 1,
+   "origin": "auto",
+   "severity": 2,
+   "source": "https://safety4sea.com/russia-claims-fresh-strikes-on-cargo-vessels-in-black-sea/",
+   "sourceName": "safety4sea.com",
+   "status": "aktiv",
+   "summary": "Ryssland uppger att man träffat sju lastfartyg i och kring Odesa den 13–14 december. Ukrainas spannmålsexport via Svarta havet är redan kraftigt störd och försäkringskostnaderna har skjutit i höjden.",
+   "title": "Ryssland anfaller sju lastfartyg vid Odesa på två dagar",
+   "triggers": [
+    "ukraine",
+    "bosporus"
+   ],
+   "type": "Krig eller konflikt",
+   "id": "2026-12-14-odesa-fartyg"
+  },
+  {
    "id": "2026-12-11-vapenvila",
    "date": "2026-12-11",
    "direction": -1,
@@ -42,7 +143,7 @@
    "severity": 1,
    "source": "https://www.rttnews.com/list/commodities.aspx?Id=1547450&SM=1",
    "sourceName": "rttnews.com",
-   "status": "aktiv",
+   "status": "avslutad",
    "summary": "Oljepriset föll kraftigt på förhoppningar om en lösning på kriget. En lättnad, men sundet är fortfarande inte öppet för normal trafik.",
    "title": "Förhoppningar om vapenvila mellan USA och Iran",
    "triggers": [
